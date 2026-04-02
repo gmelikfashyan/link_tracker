@@ -7,9 +7,9 @@ spring:
 
 app:
   stackoverflow:
-    key: rl_N11gqX1j3BeZaYaSTSKvD8wVL # Use env variable. DO NOT KEEP TOKEN HERE
-    access-token: iVGfXeJtlbhOsfjFajrS8Q)) # Use env variable. DO NOT KEEP TOKEN HERE
+    key:  # Use env variable. DO NOT KEEP TOKEN HERE
+    access-token:  # Use env variable. DO NOT KEEP TOKEN HERE
   github:
-    token: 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 # Use env variable. DO NOT KEEP TOKEN HERE
+    token:  # Use env variable. DO NOT KEEP TOKEN HERE
   bot:
     base-url: "http://localhost:8080"

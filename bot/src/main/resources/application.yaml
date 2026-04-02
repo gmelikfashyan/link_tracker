@@ -8,7 +8,7 @@ spring:
 app:
   telegram:
     url: https://api.telegram.org/bot
-    token: 8607423083:AAFvHYaAc6P36_Y7exPaI3E00iyjYBhQ7_E  # Use env variable. DO NOT KEEP TOKEN HERE
+    token:  # Use env variable. DO NOT KEEP TOKEN HERE
     update-listener-sleep: 1s
     debug: false
   scrapper:
