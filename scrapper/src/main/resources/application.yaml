@@ -10,6 +10,6 @@ app:
     key:  # Use env variable. DO NOT KEEP TOKEN HERE
     access-token:  # Use env variable. DO NOT KEEP TOKEN HERE
   github:
-    token:  # Use env variable. DO NOT KEEP TOKEN HERE
+    token: # Use env variable. DO NOT KEEP TOKEN HERE
   bot:
     base-url: "http://localhost:8080"
