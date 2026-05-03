@@ -1,8 +1,8 @@
 package backend.academy.linktracker.bot;
 
-import org.springframework.stereotype.Component;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import org.springframework.stereotype.Component;
 
 @Component
 public class UserContextRepository {

@@ -1,5 +1,7 @@
 package backend.academy.linktracker.bot.command.impl;
 
+import static net.logstash.logback.argument.StructuredArguments.kv;
+
 import backend.academy.linktracker.bot.clients.ScrapperClient;
 import backend.academy.linktracker.bot.command.CommandHandler;
 import backend.academy.linktracker.bot.command.annotation.Command;
@@ -8,9 +10,12 @@ import backend.academy.linktracker.bot.telegram.TelegramBotUtils;
 import com.pengrad.telegrambot.model.Message;
 import com.pengrad.telegrambot.model.Update;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.logging.log4j.internal.annotation.SuppressFBWarnings;
 import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestClient;
 
+@Slf4j
+@SuppressFBWarnings("SLF4J_PLACE_HOLDER_MISMATCH")
 @RequiredArgsConstructor
 @Component
 @Command(name = "start", description = "Начало работы")
@@ -28,8 +33,11 @@ public class StartCommand implements CommandHandler {
         telegramBotUtils.sendMessage(update, messageToUser);
         try {
             scrapperClient.registerChat(update.message().chat().id());
-        } catch (ScrapperApiException _) {
-
+        } catch (ScrapperApiException ex) {
+            log.error(
+                    "Chat is Already registered",
+                    kv("chat_id", update.message().chat()),
+                    kv("description", ex.getApiErrorResponse().description()));
         }
     }
 }

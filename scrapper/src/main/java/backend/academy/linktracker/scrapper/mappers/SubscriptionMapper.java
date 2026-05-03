@@ -8,9 +8,6 @@ import org.springframework.stereotype.Service;
 public class SubscriptionMapper {
     public LinkResponse toLinkResponse(Subscription subscription) {
         return new LinkResponse(
-            subscription.getLink().getId(),
-            subscription.getLink().getUrl(),
-            subscription.getTags()
-        );
+                subscription.getLink().getId(), subscription.getLink().getUrl(), subscription.getTags());
     }
 }

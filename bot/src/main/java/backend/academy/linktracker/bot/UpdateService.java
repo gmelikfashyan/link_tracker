@@ -1,12 +1,9 @@
 package backend.academy.linktracker.bot;
 
 import backend.academy.linktracker.bot.command.CommandDispatcher;
-import backend.academy.linktracker.bot.telegram.BotState;
 import com.pengrad.telegrambot.model.Update;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import java.util.Arrays;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -15,7 +12,8 @@ public class UpdateService {
     private final TrackLinkService trackLinkService;
 
     public void processUpdate(Update update) {
-        UserContext context = trackLinkService.getOrCreateUserContext(update.message().chat().id());
+        UserContext context =
+                trackLinkService.getOrCreateUserContext(update.message().chat().id());
         String text = update.message().text();
         switch (context.getState()) {
             case IDLE:
@@ -31,5 +29,4 @@ public class UpdateService {
                 break;
         }
     }
-
 }

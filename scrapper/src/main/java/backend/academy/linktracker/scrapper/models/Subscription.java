@@ -1,14 +1,12 @@
 package backend.academy.linktracker.scrapper.models;
 
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import java.util.List;
-import java.util.Set;
 
 @Getter
 @Setter
@@ -22,5 +20,4 @@ public class Subscription {
     private Link link;
 
     List<String> tags;
-
 }

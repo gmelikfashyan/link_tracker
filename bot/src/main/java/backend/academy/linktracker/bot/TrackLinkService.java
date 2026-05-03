@@ -7,10 +7,10 @@ import backend.academy.linktracker.bot.command.exception.ScrapperApiException;
 import backend.academy.linktracker.bot.telegram.BotState;
 import backend.academy.linktracker.bot.telegram.TelegramBotUtils;
 import com.pengrad.telegrambot.model.Update;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
 import java.util.Arrays;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
@@ -38,8 +38,7 @@ public class TrackLinkService {
         String text = update.message().text();
         if (isCancelCommand(text)) {
             cancel(context);
-        }
-        else {
+        } else {
             context.setUlr(text);
             context.setState(BotState.WAITING_FOR_TAGS);
             userContextRepository.save(context);
@@ -48,28 +47,23 @@ public class TrackLinkService {
     }
 
     private List<String> getTagsFromMessageText(String text) {
-        return Arrays.stream(text.split(","))
-            .map(String::trim)
-            .toList();
+        return Arrays.stream(text.split(",")).map(String::trim).toList();
     }
 
     public void addTagsAndFinish(UserContext context, Update update) {
         String text = update.message().text();
         if (isCancelCommand(text)) {
             cancel(context);
-        }
-        else {
+        } else {
             List<String> tags = getTagsFromMessageText(text);
             context.setTags(tags);
             userContextRepository.save(context);
             try {
                 LinkResponse response = sendAddLinkRequest(context, update);
                 telegramBotUtils.sendMessage(update, LINK_IS_TRACKED.formatted(response.url()));
-            }
-            catch (ScrapperApiException ex) {
+            } catch (ScrapperApiException ex) {
                 telegramBotUtils.sendMessage(update, ex.getApiErrorResponse().description());
-            }
-            finally {
+            } finally {
                 cleanUpContext(context);
             }
         }
@@ -88,6 +82,6 @@ public class TrackLinkService {
 
     private LinkResponse sendAddLinkRequest(UserContext context, Update update) {
         AddLinkRequest addLinkRequest = new AddLinkRequest(context.getUlr(), context.getTags());
-        return scrapperClient.addLink(update.message().chat().id(),addLinkRequest);
+        return scrapperClient.addLink(update.message().chat().id(), addLinkRequest);
     }
 }

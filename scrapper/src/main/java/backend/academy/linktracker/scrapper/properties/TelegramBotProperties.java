@@ -1,6 +1,5 @@
 package backend.academy.linktracker.scrapper.properties;
 
-
 import jakarta.validation.constraints.NotEmpty;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;

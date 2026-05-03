@@ -4,12 +4,31 @@ server:
 spring:
   application:
     name: scrapper
+  datasource:
+    url: jdbc:postgresql://localhost:5432/link_service_db
+    username: postgres
+    password: ${DB_PASSWORD}
+  liquibase:
+    change-log: db/changelog/db.changelog.xml
+    enabled: false
+  access-type: ORM
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
 
 app:
   stackoverflow:
-    key:  ${STACKOVERFLOW_KEY:} # Use env variable. DO NOT KEEP TOKEN HERE
-    access-token:  ${STACKOVERFLOW_TOKEN:} # Use env variable. DO NOT KEEP TOKEN HERE
+    key: ${STACKOVERFLOW_KEY} # Use env variable. DO NOT KEEP TOKEN HERE
+    access-token: ${STACKOVERFLOW_ACCESS_TOKEN}) # Use env variable. DO NOT KEEP TOKEN HERE
   github:
-    token: ${GITHUB_TOKEN:} # Use env variable. DO NOT KEEP TOKEN HERE
+    token: ${GITHUB_TOKEN} # Use env variable. DO NOT KEEP TOKEN HERE
+    base-url: "https://api.github.com"
   bot:
     base-url: "http://localhost:8080"
+  api:
+    fixed-rate: 60000
+    github-prefix: "https://github.com/"
+    stackoverflow-prefix: "https://api.stackexchange.com"
+    page-size: 10
+    start-page: 0

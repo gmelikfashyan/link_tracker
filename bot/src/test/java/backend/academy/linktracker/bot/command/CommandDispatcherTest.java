@@ -1,7 +1,5 @@
 package backend.academy.linktracker.bot.command;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import backend.academy.linktracker.bot.TestUpdateFactory;
 import backend.academy.linktracker.bot.telegram.TelegramBotUtils;
 import com.pengrad.telegrambot.model.Update;

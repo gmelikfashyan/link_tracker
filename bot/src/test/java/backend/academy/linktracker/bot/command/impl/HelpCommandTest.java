@@ -1,7 +1,5 @@
 package backend.academy.linktracker.bot.command.impl;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import backend.academy.linktracker.bot.TestUpdateFactory;
 import backend.academy.linktracker.bot.command.CommandRepository;
 import backend.academy.linktracker.bot.command.annotation.Command;

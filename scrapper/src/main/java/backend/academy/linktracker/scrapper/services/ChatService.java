@@ -5,8 +5,11 @@ import backend.academy.linktracker.scrapper.exceptions.ChatNotFoundException;
 import backend.academy.linktracker.scrapper.models.Chat;
 import backend.academy.linktracker.scrapper.repositories.ChatRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class ChatService {
@@ -14,9 +17,7 @@ public class ChatService {
     private final SubscriptionCleanupService subscriptionCleanupService;
 
     public Chat getChatOrThrow(Long tgChatId) {
-        return chatRepository.findById(tgChatId).orElseThrow(
-            () -> new ChatNotFoundException(tgChatId)
-        );
+        return chatRepository.findById(tgChatId).orElseThrow(() -> new ChatNotFoundException(tgChatId));
     }
 
     public boolean isChatExists(Long tgChatId) {
@@ -32,12 +33,10 @@ public class ChatService {
         chatRepository.save(chat);
     }
 
+    @Transactional
     public void removeChat(Long tgChatId) {
-        Chat chat = chatRepository.findById(tgChatId).orElseThrow(
-            () -> new ChatNotFoundException(tgChatId)
-        );
+        Chat chat = chatRepository.findById(tgChatId).orElseThrow(() -> new ChatNotFoundException(tgChatId));
         subscriptionCleanupService.removeAllLinkTrackingByChat(tgChatId);
         chatRepository.delete(chat);
     }
-
 }

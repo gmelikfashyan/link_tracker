@@ -3,7 +3,6 @@ package backend.academy.linktracker.bot.telegram;
 import static net.logstash.logback.argument.StructuredArguments.kv;
 
 import backend.academy.linktracker.bot.UpdateService;
-import backend.academy.linktracker.bot.command.CommandDispatcher;
 import backend.academy.linktracker.bot.command.CommandRepository;
 import com.pengrad.telegrambot.TelegramBot;
 import com.pengrad.telegrambot.UpdatesListener;

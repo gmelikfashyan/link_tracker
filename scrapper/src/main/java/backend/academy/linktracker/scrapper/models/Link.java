@@ -1,14 +1,12 @@
 package backend.academy.linktracker.scrapper.models;
 
+import java.time.OffsetDateTime;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import java.time.OffsetDateTime;
-import java.util.Set;
 
 @Getter
 @Setter
@@ -19,6 +17,8 @@ import java.util.Set;
 public class Link {
     Long id;
     String url;
+
+    @Builder.Default
     OffsetDateTime lastUpdatedAt = OffsetDateTime.now();
 
     public Link(String url) {

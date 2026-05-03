@@ -1,6 +1,5 @@
 package backend.academy.linktracker.bot.properties;
 
-
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,5 +15,6 @@ import org.springframework.validation.annotation.Validated;
 @EqualsAndHashCode
 @NoArgsConstructor
 public class ScrapperProperties {
-    @URL String baseUrl;
+    @URL
+    String baseUrl;
 }

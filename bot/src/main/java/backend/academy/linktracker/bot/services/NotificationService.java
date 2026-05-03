@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class NotificationService {
-    private static final String NOTIFICATION_MESSAGE = "Обнаружены изменения по ссылке %s:\n%s";
+    private static final String NOTIFICATION_MESSAGE = "Обнаружены изменения по ссылке %s:%n%s";
     private final TelegramBotUtils telegramBotUtils;
 
     public void sendNotificationToAllChats(LinkUpdateDTO linkUpdateDTO) {

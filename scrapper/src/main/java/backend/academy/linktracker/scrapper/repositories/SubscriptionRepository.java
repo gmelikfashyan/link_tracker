@@ -7,12 +7,18 @@ import java.util.Optional;
 
 public interface SubscriptionRepository {
     List<Subscription> findAllByChatId(Long tgChatId);
-    List<Subscription> findAllByChatIdAndTagsIn(Long tgChatId, List<String> tags);
-    boolean existsByChatIdAndLinkUrl(Long tgChatId, String url);
-    Subscription save(Subscription subscription);
-    void delete(Subscription subscription);
-    Optional<Subscription> findByChatIdAndLinkUrl(Long tgChatId, String url);
-    boolean existsByLinkUrl(String url);
-    List<Long> findAllChatIdsByLink(Link link);
 
+    List<Subscription> findAllByChatIdAndTagsIn(Long tgChatId, List<String> tags);
+
+    boolean existsByChatIdAndLinkUrl(Long tgChatId, String url);
+
+    Subscription save(Subscription subscription);
+
+    void delete(Subscription subscription);
+
+    Optional<Subscription> findByChatIdAndLinkUrl(Long tgChatId, String url);
+
+    boolean existsByLinkUrl(String url);
+
+    List<Long> findAllChatIdsByLink(Link link);
 }

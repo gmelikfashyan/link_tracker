@@ -26,17 +26,16 @@ public class UntrackCommand implements CommandHandler {
             String url = text.split(" ")[1];
             RemoveLinkRequest removeLinkRequest = new RemoveLinkRequest(url);
             try {
-                LinkResponse response = scrapperClient.removeLink(update.message().chat().id(), removeLinkRequest);
+                LinkResponse response =
+                        scrapperClient.removeLink(update.message().chat().id(), removeLinkRequest);
                 telegramBotUtils.sendMessage(update, LINK_HAS_BEEN_REMOVED.formatted(response.url()));
             } catch (ScrapperApiException ex) {
                 telegramBotUtils.sendMessage(update, ex.getApiErrorResponse().description());
             }
         }
-
     }
 
     private boolean isValid(String text) {
         return text.split(" ").length == 2;
     }
-
 }

@@ -15,23 +15,21 @@ public class RestClientConfiguration {
     @Bean
     public RestClient gitHubRestClient(GithubProperties githubProperties) {
         return RestClient.builder()
-            .baseUrl("https://api.github.com")
-            .defaultHeader("Authorization", "Bearer " + githubProperties.getToken())
-            .defaultHeader("Accept", "application/vnd.github+json")
-            .build();
+                .baseUrl(githubProperties.getBaseUrl())
+                .defaultHeader("Authorization", "Bearer " + githubProperties.getToken())
+                .defaultHeader("Accept", "application/vnd.github+json")
+                .build();
     }
 
     @Bean
     public RestClient stackoverflowRestClient(StackoverflowProperties stackoverflowProperties) {
         return RestClient.builder()
-            .defaultHeader("Authorization", "Bearer " + stackoverflowProperties.getAccessToken())
-            .build();
+                .defaultHeader("Authorization", "Bearer " + stackoverflowProperties.getAccessToken())
+                .build();
     }
 
     @Bean
     public RestClient telegramBotRestClient(TelegramBotProperties botProperties) {
-        return RestClient.builder()
-            .baseUrl(botProperties.getBaseUrl())
-            .build();
+        return RestClient.builder().baseUrl(botProperties.getBaseUrl()).build();
     }
 }

@@ -1,10 +1,10 @@
 package backend.academy.linktracker.bot;
 
 import backend.academy.linktracker.bot.telegram.BotState;
+import java.util.List;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
-import java.util.List;
 
 @Getter
 @Setter

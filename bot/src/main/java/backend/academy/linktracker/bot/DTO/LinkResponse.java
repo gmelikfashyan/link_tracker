@@ -4,11 +4,7 @@ import java.util.List;
 import org.hibernate.validator.constraints.URL;
 import org.jetbrains.annotations.NotNull;
 
-public record LinkResponse(
-    Long id,
-    @URL String url,
-    List<String> tags
-) {
+public record LinkResponse(Long id, @URL String url, List<String> tags) {
     @NotNull
     @Override
     public String toString() {

@@ -1,15 +1,17 @@
 package backend.academy.linktracker.bot.telegram;
 
+import static net.logstash.logback.argument.StructuredArguments.kv;
+
 import com.pengrad.telegrambot.TelegramBot;
 import com.pengrad.telegrambot.model.Update;
 import com.pengrad.telegrambot.request.SendMessage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.logging.log4j.internal.annotation.SuppressFBWarnings;
 import org.springframework.stereotype.Component;
 
-import static net.logstash.logback.argument.StructuredArguments.kv;
-
 @Slf4j
+@SuppressFBWarnings("SLF4J_PLACE_HOLDER_MISMATCH")
 @RequiredArgsConstructor
 @Component
 public class TelegramBotUtils {
@@ -22,7 +24,7 @@ public class TelegramBotUtils {
     }
 
     public void sendMessage(long chatId, String message) {
-        log.info("sendMessage", kv("chatId", chatId) , kv("message", message));
+        log.info("sendMessage", kv("chatId", chatId), kv("message", message));
         bot.execute(new SendMessage(chatId, message));
     }
 
